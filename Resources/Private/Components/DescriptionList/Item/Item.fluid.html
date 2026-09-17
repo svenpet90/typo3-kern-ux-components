@@ -1,0 +1,6 @@
+<f:argument name="key" type="string" description="The term, rendered as dt" />
+<f:argument name="class" type="string" optional="{true}" default="" description="Additional CSS classes" />
+<div class="kern-description-list-item<f:if condition="{class}"> {class}</f:if>">
+    <dt class="kern-description-list-item__key">{key}</dt>
+    <dd class="kern-description-list-item__value"><f:slot /></dd>
+</div>

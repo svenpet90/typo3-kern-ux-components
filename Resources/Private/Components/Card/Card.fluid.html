@@ -1,0 +1,6 @@
+<f:argument name="class" type="string" optional="{true}" default="" description="Additional CSS classes, e. g. kern-card--small or kern-card--active" />
+<article class="kern-card<f:if condition="{class}"> {class}</f:if>">
+    <div class="kern-card__container">
+        <f:slot />
+    </div>
+</article>

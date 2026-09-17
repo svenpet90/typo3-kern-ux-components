@@ -1,0 +1,8 @@
+<f:argument name="title" type="string" optional="{true}" default="" description="Optional section heading" />
+<f:argument name="class" type="string" optional="{true}" default="" description="Additional CSS classes" />
+<div class="kern-task-list<f:if condition="{class}"> {class}</f:if>">
+    <f:if condition="{title}"><div class="kern-task-list__header"><h2 class="kern-heading-medium">{title}</h2></div></f:if>
+    <ul class="kern-task-list__list">
+        <f:slot />
+    </ul>
+</div>

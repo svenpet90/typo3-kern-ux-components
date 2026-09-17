@@ -1,0 +1,9 @@
+<f:argument name="variant" type="string" optional="{true}" default="" description="The list marker style: bullet or number. Empty renders no marker" />
+<f:argument name="size" type="string" optional="{true}" default="" description="The list text size: large or small. Empty renders the default size" />
+<f:argument name="horizontal" type="boolean" optional="{true}" default="{false}" description="Lay the list out horizontally" />
+<f:argument name="as" type="string" optional="{true}" default="ul" description="The list tag to render: ul or ol" />
+<f:argument name="class" type="string" optional="{true}" default="" description="Additional CSS classes" />
+<f:variable name="classes">kern-list<f:if condition="{variant}"> kern-list--{variant}</f:if><f:if condition="{size}"> kern-list--{size}</f:if><f:if condition="{horizontal}"> kern-list--horizontal</f:if><f:if condition="{class}"> {class}</f:if></f:variable>
+<{as} class="{classes}">
+    <f:slot />
+</{as}>

@@ -1,0 +1,6 @@
+<f:argument name="variant" type="string" optional="{true}" default="" description="Set to col to stack key above value instead of side-by-side" />
+<f:argument name="class" type="string" optional="{true}" default="" description="Additional CSS classes" />
+<f:variable name="classes">kern-description-list<f:if condition="{variant} == 'col'"> kern-description-list--col</f:if><f:if condition="{class}"> {class}</f:if></f:variable>
+<dl class="{classes}">
+    <f:slot />
+</dl>

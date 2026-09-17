@@ -1,0 +1,11 @@
+<f:argument name="value" type="string" optional="{true}" default="" description="The current progress value. Empty renders an indeterminate progress bar" />
+<f:argument name="max" type="string" optional="{true}" default="100" description="The maximum value" />
+<f:argument name="label" type="string" optional="{true}" default="" description="Optional label text, e. g. Schritt 2 von 5" />
+<f:argument name="id" type="string" optional="{true}" default="" description="The id linking the label to the progress element" />
+<f:argument name="labelPosition" type="string" optional="{true}" default="above" description="Where to render the label: above or below" />
+<f:argument name="class" type="string" optional="{true}" default="" description="Additional CSS classes" />
+<div class="kern-progress<f:if condition="{class}"> {class}</f:if>">
+    <f:if condition="{label} && {labelPosition} == 'above'"><label class="kern-label"<f:if condition="{id}"> for="{id}"</f:if>>{label}</label></f:if>
+    <progress<f:if condition="{id}"> id="{id}"</f:if><f:if condition="{value}"> value="{value}"</f:if> max="{max}"></progress>
+    <f:if condition="{label} && {labelPosition} == 'below'"><label class="kern-label"<f:if condition="{id}"> for="{id}"</f:if>>{label}</label></f:if>
+</div>

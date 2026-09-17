@@ -1,0 +1,56 @@
+{
+  "name": "svenpet90/typo3-kern-ux-components",
+  "description": "Fluid components for TYPO3 based on the KERN-UX 2.8 design system.",
+  "license": "MIT",
+  "type": "typo3-cms-extension",
+  "keywords": [
+    "TYPO3",
+    "Fluid",
+    "components",
+    "KERN-UX",
+    "accessibility",
+    "BITV"
+  ],
+  "require": {
+    "php": "^8.2",
+    "typo3/cms-core": "^13.4 || ^14.0",
+    "typo3fluid/fluid": "^4.3 || ^5.0"
+  },
+  "require-dev": {
+    "phpunit/phpunit": "^11.5 || ^12.0",
+    "typo3/testing-framework": "^9.7"
+  },
+  "autoload": {
+    "psr-4": {
+      "SvenPet90\\KernUx\\": "Classes/"
+    }
+  },
+  "autoload-dev": {
+    "psr-4": {
+      "SvenPet90\\KernUx\\Tests\\": "Tests/"
+    }
+  },
+  "extra": {
+    "typo3/cms": {
+      "extension-key": "kern_ux_components",
+      "version": "0.1.0",
+      "Package": {
+        "providesPackages": {}
+      }
+    }
+  },
+  "scripts": {
+    "test": [
+      "@test:unit",
+      "@test:functional"
+    ],
+    "test:unit": "phpunit -c phpunit.dist.xml",
+    "test:functional": "typo3DatabaseDriver=pdo_sqlite phpunit -c Build/FunctionalTests.xml"
+  },
+  "config": {
+    "allow-plugins": {
+      "typo3/class-alias-loader": true,
+      "typo3/cms-composer-installers": true
+    }
+  }
+}

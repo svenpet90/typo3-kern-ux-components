@@ -1,0 +1,16 @@
+<f:argument name="legend" type="string" optional="{true}" default="" description="The fieldset legend, i. e. the group label" />
+<f:argument name="id" type="string" optional="{true}" default="fieldset" description="Base id used to wire hint and error via aria-describedby" />
+<f:argument name="hint" type="string" optional="{true}" default="" description="Optional guidance text shown below the legend" />
+<f:argument name="error" type="string" optional="{true}" default="" description="Optional error message; when set the fieldset renders in its error state" />
+<f:argument name="optional" type="string" optional="{true}" default="" description="Optional suffix appended to the legend, e. g. - Optional" />
+<f:argument name="horizontal" type="boolean" optional="{true}" default="{false}" description="Lay the body out horizontally" />
+<f:argument name="class" type="string" optional="{true}" default="" description="Additional CSS classes" />
+<f:variable name="describedby"><f:if condition="{hint}">{id}-hint</f:if><f:if condition="{hint} && {error}"> </f:if><f:if condition="{error}">{id}-error</f:if></f:variable>
+<fieldset class="kern-fieldset<f:if condition="{error}"> kern-fieldset--error</f:if><f:if condition="{class}"> {class}</f:if>"<f:if condition="{describedby}"> aria-describedby="{describedby}"</f:if>>
+    <legend class="kern-label kern-label--large">{legend}<f:if condition="{optional}"> <span class="kern-label__optional">{optional}</span></f:if></legend>
+    <f:if condition="{hint}"><div class="kern-hint" id="{id}-hint">{hint}</div></f:if>
+    <div class="kern-fieldset__body<f:if condition="{horizontal}"> kern-fieldset__body--horizontal</f:if>">
+        <f:slot />
+    </div>
+    <f:if condition="{error}"><p class="kern-error" id="{id}-error"><span class="kern-icon kern-icon--danger" aria-hidden="true"></span><span class="kern-body">{error}</span></p></f:if>
+</fieldset>

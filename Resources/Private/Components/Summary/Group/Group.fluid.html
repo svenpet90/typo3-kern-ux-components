@@ -1,0 +1,6 @@
+<f:argument name="title" type="string" optional="{true}" default="" description="Optional group heading" />
+<f:argument name="class" type="string" optional="{true}" default="" description="Additional CSS classes" />
+<div class="kern-summary-group<f:if condition="{class}"> {class}</f:if>">
+    <f:if condition="{title}"><div class="kern-summary-group__header"><h2 class="kern-heading-medium">{title}</h2></div></f:if>
+    <f:slot />
+</div>

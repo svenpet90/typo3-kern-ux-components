@@ -1,0 +1,7 @@
+<f:argument name="size" type="string" optional="{true}" default="large" description="The heading size: display, x-large, large, medium or small" />
+<f:argument name="as" type="string" optional="{true}" default="h2" description="The HTML heading tag to render: h1 to h6" />
+<f:argument name="id" type="string" optional="{true}" default="" description="Optional id, e. g. to be referenced by aria-labelledby" />
+<f:argument name="class" type="string" optional="{true}" default="" description="Additional CSS classes" />
+<{as} class="kern-heading-{size}<f:if condition="{class}"> {class}</f:if>"<f:if condition="{id}"> id="{id}"</f:if>>
+    <f:slot />
+</{as}>

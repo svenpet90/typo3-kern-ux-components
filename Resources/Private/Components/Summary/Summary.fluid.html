@@ -1,0 +1,13 @@
+<f:argument name="title" type="string" description="The summary title" />
+<f:argument name="number" type="string" optional="{true}" default="" description="Optional leading step number" />
+<f:argument name="id" type="string" optional="{true}" default="" description="Optional id for the title, used by action links via aria-describedby" />
+<f:argument name="class" type="string" optional="{true}" default="" description="Additional CSS classes" />
+<f:variable name="titleClasses">kern-title kern-title--small<f:if condition="{number}"> kern-summary__title-wrapper</f:if></f:variable>
+<div class="kern-summary<f:if condition="{class}"> {class}</f:if>">
+    <div class="kern-summary__header">
+        <h3 class="{titleClasses}"<f:if condition="{id}"> id="{id}"</f:if>><f:if condition="{number}"><f:then><span class="kern-number">{number}</span><span>{title}</span></f:then><f:else>{title}</f:else></f:if></h3>
+    </div>
+    <div class="kern-summary__body">
+        <f:slot />
+    </div>
+</div>

@@ -1,0 +1,8 @@
+<f:argument name="size" type="string" optional="{true}" default="" description="The title size: large or small. Empty renders the default size" />
+<f:argument name="as" type="string" optional="{true}" default="p" description="The HTML tag to render" />
+<f:argument name="id" type="string" optional="{true}" default="" description="Optional id, e. g. to be referenced by aria-labelledby" />
+<f:argument name="class" type="string" optional="{true}" default="" description="Additional CSS classes" />
+<f:variable name="classes">kern-title<f:if condition="{size}"> kern-title--{size}</f:if><f:if condition="{class}"> {class}</f:if></f:variable>
+<{as} class="{classes}"<f:if condition="{id}"> id="{id}"</f:if>>
+    <f:slot />
+</{as}>

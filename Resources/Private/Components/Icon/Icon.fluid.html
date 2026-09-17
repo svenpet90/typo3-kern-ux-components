@@ -1,0 +1,5 @@
+<f:argument name="name" type="string" description="The KERN icon name, e. g. info, check, close, search, arrow-forward" />
+<f:argument name="size" type="string" optional="{true}" default="" description="The icon size: small, large or x-large. Empty renders the default size" />
+<f:argument name="class" type="string" optional="{true}" default="" description="Additional CSS classes" />
+<f:variable name="classes">kern-icon kern-icon--{name}<f:if condition="{size}"> kern-icon--{size}</f:if><f:if condition="{class}"> {class}</f:if></f:variable>
+<span class="{classes}" aria-hidden="true"></span>

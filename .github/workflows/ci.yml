@@ -1,0 +1,61 @@
+name: CI
+
+on:
+  push:
+    branches: [ main ]
+  pull_request:
+
+jobs:
+  tests:
+    name: PHP ${{ matrix.php-version }}, TYPO3 ${{ matrix.typo3 }}
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        php-version: [ '8.2', '8.5' ]
+        # v13 and v14 differ in how component collections and Fluid namespaces are
+        # registered, and in how component template files are resolved — both paths
+        # need to stay covered.
+        typo3: [ '^13.4', '^14.0' ]
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup PHP
+        uses: shivammathur/setup-php@v2
+        with:
+          php-version: ${{ matrix.php-version }}
+          extensions: pdo_sqlite, sqlite3
+          coverage: none
+          tools: composer:v2
+
+      - name: Validate composer.json
+        run: composer validate --no-check-publish --no-check-lock
+
+      - name: Get Composer cache directory
+        id: composer-cache
+        run: echo "dir=$(composer config cache-files-dir)" >> "$GITHUB_OUTPUT"
+
+      - name: Cache Composer dependencies
+        uses: actions/cache@v4
+        with:
+          path: ${{ steps.composer-cache.outputs.dir }}
+          key: composer-${{ matrix.php-version }}-${{ matrix.typo3 }}-${{ hashFiles('**/composer.json') }}
+          restore-keys: composer-${{ matrix.php-version }}-${{ matrix.typo3 }}-
+
+      - name: Pin TYPO3 version
+        run: composer require --no-update typo3/cms-core:"${{ matrix.typo3 }}"
+
+      - name: Install dependencies
+        run: composer update --prefer-dist --no-progress --no-interaction
+
+      - name: Unit tests
+        run: vendor/bin/phpunit -c phpunit.dist.xml
+
+      # Boots a real TYPO3 instance. SQLite keeps this free of a database service;
+      # the suite never touches a schema, so no tables are created.
+      - name: Functional tests
+        run: vendor/bin/phpunit -c Build/FunctionalTests.xml
+        env:
+          typo3DatabaseDriver: pdo_sqlite

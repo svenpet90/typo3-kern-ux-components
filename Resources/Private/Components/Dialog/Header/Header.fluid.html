@@ -1,0 +1,11 @@
+<f:argument name="title" type="string" description="The dialog title" />
+<f:argument name="id" type="string" optional="{true}" default="" description="Optional id for the title, matching the dialog's aria-labelledby" />
+<f:argument name="closeLabel" type="string" optional="{true}" default="Schließen" description="Accessible label for the close button" />
+<f:argument name="class" type="string" optional="{true}" default="" description="Additional CSS classes" />
+<header class="kern-dialog__header<f:if condition="{class}"> {class}</f:if>">
+    <h2 class="kern-title kern-title--large"<f:if condition="{id}"> id="{id}"</f:if>>{title}</h2>
+    <button type="button" class="kern-btn kern-btn--tertiary" data-dialog-close>
+        <span class="kern-icon kern-icon--close" aria-hidden="true"></span>
+        <span class="kern-sr-only">{closeLabel}</span>
+    </button>
+</header>

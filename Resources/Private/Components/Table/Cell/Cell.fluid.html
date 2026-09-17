@@ -1,0 +1,4 @@
+<f:argument name="variant" type="string" optional="{true}" default="" description="Optional alignment modifier: numeric or action" />
+<f:argument name="class" type="string" optional="{true}" default="" description="Additional CSS classes" />
+<f:variable name="classes">kern-table__cell<f:if condition="{variant}"> kern-table__cell--{variant}</f:if><f:if condition="{class}"> {class}</f:if></f:variable>
+<td class="{classes}"><f:slot /></td>

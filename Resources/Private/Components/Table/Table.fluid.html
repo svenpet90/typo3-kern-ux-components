@@ -1,0 +1,12 @@
+<f:argument name="title" type="string" optional="{true}" default="" description="Optional caption rendered as the table title" />
+<f:argument name="size" type="string" optional="{true}" default="" description="Compact table sizing: small. Empty renders the default size" />
+<f:argument name="striped" type="boolean" optional="{true}" default="{false}" description="Render alternating row background colors" />
+<f:argument name="responsive" type="boolean" optional="{true}" default="{false}" description="Wrap the table for horizontal scrolling on small screens" />
+<f:argument name="class" type="string" optional="{true}" default="" description="Additional CSS classes" />
+<f:variable name="classes">kern-table<f:if condition="{size}"> kern-table--{size}</f:if><f:if condition="{striped}"> kern-table--striped</f:if><f:if condition="{class}"> {class}</f:if></f:variable>
+<f:if condition="{responsive}"><div class="kern-table-responsive" tabindex="0"></f:if>
+<table class="{classes}">
+    <f:if condition="{title}"><caption class="kern-title">{title}</caption></f:if>
+    <f:slot />
+</table>
+<f:if condition="{responsive}"></div></f:if>

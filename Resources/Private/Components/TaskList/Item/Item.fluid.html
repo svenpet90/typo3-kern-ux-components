@@ -1,0 +1,12 @@
+<f:argument name="title" type="string" description="The task description, rendered as the stretched link text" />
+<f:argument name="number" type="string" optional="{true}" default="" description="The task step number" />
+<f:argument name="href" type="string" optional="{true}" default="#" description="The task link target" />
+<f:argument name="id" type="string" optional="{true}" default="" description="Base id used to wire the link to its status via aria-describedby" />
+<li class="kern-task-list__item">
+    <div class="kern-task-list__title"<f:if condition="{id}"> id="{id}-title"</f:if>>
+        <a href="{href}" class="kern-link kern-link--stretched kern-task-list__content-wrapper"<f:if condition="{id}"> aria-describedby="{id}-status"</f:if>><f:if condition="{number}"><span class="kern-number">{number}</span></f:if><span>{title}</span></a>
+        <div class="kern-task-list__status"<f:if condition="{id}"> id="{id}-status"</f:if>>
+            <f:slot />
+        </div>
+    </div>
+</li>

@@ -1,0 +1,8 @@
+<f:argument name="href" type="string" optional="{true}" default="" description="The link target" />
+<f:argument name="size" type="string" optional="{true}" default="" description="The link size: small. Empty renders the default size" />
+<f:argument name="stretched" type="boolean" optional="{true}" default="{false}" description="Stretch the link to fill its nearest positioned ancestor" />
+<f:argument name="noVisitedState" type="boolean" optional="{true}" default="{false}" description="Suppress the distinct visited color" />
+<f:argument name="target" type="string" optional="{true}" default="" description="Optional link target attribute, e. g. _blank" />
+<f:argument name="class" type="string" optional="{true}" default="" description="Additional CSS classes" />
+<f:variable name="classes">kern-link<f:if condition="{size}"> kern-link--{size}</f:if><f:if condition="{stretched}"> kern-link--stretched</f:if><f:if condition="{noVisitedState}"> kern-link--no-visited-state</f:if><f:if condition="{class}"> {class}</f:if></f:variable>
+<a class="{classes}" href="{href}"<f:if condition="{target}"> target="{target}"</f:if>><f:slot /></a>

@@ -1,0 +1,5 @@
+<f:argument name="scope" type="string" optional="{true}" default="col" description="The header scope: col or row" />
+<f:argument name="variant" type="string" optional="{true}" default="" description="Optional alignment modifier: numeric or action" />
+<f:argument name="class" type="string" optional="{true}" default="" description="Additional CSS classes" />
+<f:variable name="classes">kern-table__header<f:if condition="{variant}"> kern-table__header--{variant}</f:if><f:if condition="{class}"> {class}</f:if></f:variable>
+<th scope="{scope}" class="{classes}"><f:slot /></th>

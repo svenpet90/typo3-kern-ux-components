@@ -1,0 +1,4 @@
+<f:argument name="variant" type="string" optional="{true}" default="" description="Optional add-on state modifier: readonly or disabled" />
+<f:argument name="class" type="string" optional="{true}" default="" description="Additional CSS classes" />
+<f:variable name="classes">kern-input-group-text<f:if condition="{variant}"> kern-input-group-text--{variant}</f:if><f:if condition="{class}"> {class}</f:if></f:variable>
+<span class="{classes}"><f:slot /></span>

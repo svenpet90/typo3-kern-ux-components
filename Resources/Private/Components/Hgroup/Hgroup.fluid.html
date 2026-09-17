@@ -1,0 +1,5 @@
+<f:argument name="as" type="string" optional="{true}" default="hgroup" description="The HTML tag to render" />
+<f:argument name="class" type="string" optional="{true}" default="" description="Additional CSS classes" />
+<{as} class="kern-hgroup<f:if condition="{class}"> {class}</f:if>">
+    <f:slot />
+</{as}>

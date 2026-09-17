@@ -1,0 +1,4 @@
+<f:argument name="class" type="string" optional="{true}" default="" description="Additional CSS classes, e. g. kern-align-items-center" />
+<div class="kern-row<f:if condition="{class}"> {class}</f:if>">
+    <f:slot />
+</div>

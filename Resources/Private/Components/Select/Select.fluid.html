@@ -1,0 +1,19 @@
+<f:argument name="label" type="string" optional="{true}" default="" description="The field label" />
+<f:argument name="name" type="string" optional="{true}" default="" description="The select name attribute" />
+<f:argument name="id" type="string" optional="{true}" default="" description="The select id. Defaults to the name" />
+<f:argument name="hint" type="string" optional="{true}" default="" description="Optional guidance text shown above the select" />
+<f:argument name="error" type="string" optional="{true}" default="" description="Optional error message; when set the field renders in its error state" />
+<f:argument name="optional" type="string" optional="{true}" default="" description="Optional suffix appended to the label, e. g. - Optional" />
+<f:argument name="class" type="string" optional="{true}" default="" description="Additional CSS classes" />
+<f:variable name="fieldId"><f:if condition="{id}"><f:then>{id}</f:then><f:else>{name}</f:else></f:if></f:variable>
+<f:variable name="describedby"><f:if condition="{hint}">{fieldId}-hint</f:if><f:if condition="{hint} && {error}"> </f:if><f:if condition="{error}">{fieldId}-error</f:if></f:variable>
+<div class="kern-form-input<f:if condition="{error}"> kern-form-input--error</f:if><f:if condition="{class}"> {class}</f:if>">
+    <label class="kern-label" for="{fieldId}">{label}<f:if condition="{optional}"> <span class="kern-label__optional">{optional}</span></f:if></label>
+    <f:if condition="{hint}"><div class="kern-hint" id="{fieldId}-hint">{hint}</div></f:if>
+    <div class="kern-form-input__select-wrapper">
+        <select class="kern-form-input__select<f:if condition="{error}"> kern-form-input__select--error</f:if>" id="{fieldId}"<f:if condition="{name}"> name="{name}"</f:if><f:if condition="{error}"> aria-invalid="true"</f:if><f:if condition="{describedby}"> aria-describedby="{describedby}"</f:if>>
+            <f:slot />
+        </select>
+    </div>
+    <f:if condition="{error}"><p class="kern-error" id="{fieldId}-error"><span class="kern-icon kern-icon--danger" aria-hidden="true"></span><span class="kern-body">{error}</span></p></f:if>
+</div>

@@ -1,0 +1,13 @@
+<f:argument name="label" type="string" description="The dropdown trigger label" />
+<f:argument name="open" type="boolean" optional="{true}" default="{false}" description="Whether the dropdown is open by default" />
+<f:argument name="class" type="string" optional="{true}" default="" description="Additional CSS classes" />
+<details class="kern-dropdown<f:if condition="{class}"> {class}</f:if>"<f:if condition="{open}"> open</f:if>>
+    <summary class="kern-dropdown__header">
+        <span class="kern-label">{label}</span>
+    </summary>
+    <div class="kern-dropdown__body">
+        <ul class="kern-list">
+            <f:slot />
+        </ul>
+    </div>
+</details>

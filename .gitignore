@@ -1,0 +1,13 @@
+.idea
+/vendor/
+/composer.lock
+.phpunit.cache/
+.phpunit.result.cache
+
+# Created by typo3/cms-composer-installers when installing this extension
+# standalone; irrelevant for the extension itself.
+/public/
+/var/
+
+# Functional test instance created by typo3/testing-framework
+/typo3temp/

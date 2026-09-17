@@ -1,0 +1,6 @@
+<f:argument name="class" type="string" optional="{true}" default="" description="Additional CSS classes" />
+<header class="kern-card__header<f:if condition="{class}"> {class}</f:if>">
+    <hgroup>
+        <f:slot />
+    </hgroup>
+</header>

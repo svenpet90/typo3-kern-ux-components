@@ -1,0 +1,10 @@
+<f:argument name="title" type="string" description="The summary text. Describe the hidden content instead of using a generic &quot;show more&quot;" />
+<f:argument name="open" type="boolean" optional="{true}" default="{false}" description="Whether the details element is expanded by default" />
+<details class="kern-details"<f:if condition="{open}"> open</f:if>>
+    <summary class="kern-details__header">
+        <span class="kern-label">{title}</span>
+    </summary>
+    <div class="kern-details__body">
+        <f:slot />
+    </div>
+</details>

@@ -1,0 +1,9 @@
+<f:argument name="fluid" type="boolean" optional="{true}" default="{false}" description="Whether the inner container spans the full width" />
+<f:argument name="label" type="string" optional="{true}" default="" description="Optional custom label. Defaults to the official government text" />
+<f:argument name="breakpoints" type="string" optional="{true}" default="" description="Optional comma-separated min-width:container-width pairs overriding the defaults" />
+<f:argument name="theme" type="string" optional="{true}" default="" description="Force the header theme regardless of the page theme: light or dark" />
+<f:comment>
+    The Kopfzeile is a web component. Include its script once per page, e. g.:
+    <script type="module" src="https://cdn.jsdelivr.net/npm/@kern-ux/native/dist/js/kern-kopfzeile.js"></script>
+</f:comment>
+<kern-kopfzeile<f:if condition="{fluid}"> fluid</f:if><f:if condition="{theme}"> theme="{theme}"</f:if><f:if condition="{breakpoints}"> breakpoints="{breakpoints}"</f:if>><f:if condition="{label}">{label}</f:if><f:slot /></kern-kopfzeile>
