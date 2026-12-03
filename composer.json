@@ -33,7 +33,7 @@
   "extra": {
     "typo3/cms": {
       "extension-key": "kern_ux_components",
-      "version": "0.1.0",
+      "version": "2.9.0",
       "Package": {
         "providesPackages": {}
       }
