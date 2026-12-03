@@ -1,0 +1,5 @@
+<f:argument name="class" type="string" optional="{true}" default="" description="Additional CSS classes" />
+<f:comment>KERN-UX allows at most three details per group; distribute further ones across more groups.</f:comment>
+<div class="kern-details-group<f:if condition="{class}"> {class}</f:if>">
+    <f:slot />
+</div>

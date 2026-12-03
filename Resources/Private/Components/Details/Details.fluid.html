@@ -2,7 +2,7 @@
 <f:argument name="open" type="boolean" optional="{true}" default="{false}" description="Whether the details element is expanded by default" />
 <details class="kern-details"<f:if condition="{open}"> open</f:if>>
     <summary class="kern-details__header">
-        <span class="kern-label">{title}</span>
+        <span class="kern-title kern-title--small">{title}</span>
     </summary>
     <div class="kern-details__body">
         <f:slot />
