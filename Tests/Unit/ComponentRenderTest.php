@@ -130,7 +130,7 @@ final class ComponentRenderTest extends TestCase
 
         self::assertStringContainsString('<details class="kern-details" open>', $html);
         self::assertMatchesRegularExpression(
-            '#<summary class="kern-details__header">\s*<span class="kern-label">Details zur Frist</span>\s*</summary>#',
+            '#<summary class="kern-details__header">\s*<span class="kern-title kern-title--small">Details zur Frist</span>\s*</summary>#',
             $html,
         );
     }
@@ -140,6 +140,93 @@ final class ComponentRenderTest extends TestCase
         $html = $this->render('<kern:details title="Hilfetext">Inhalt</kern:details>');
 
         self::assertStringContainsString('<details class="kern-details">', $html);
+    }
+
+    public function testDetailsSummaryUsesTitleClass(): void
+    {
+        // KERN styles .kern-title inside kern-details__header; the details CSS
+        // does not reference .kern-label at all.
+        $html = $this->render('<kern:details title="Frist">Inhalt</kern:details>');
+
+        self::assertStringContainsString('<span class="kern-title kern-title--small">Frist</span>', $html);
+        self::assertStringNotContainsString('kern-label', $html);
+    }
+
+    public function testDetailsGroupRenders(): void
+    {
+        // kern-details-group was added in KERN-UX 2.9.
+        $html = $this->render('<kern:details.group><kern:details title="A">1</kern:details></kern:details.group>');
+
+        self::assertStringContainsString('<div class="kern-details-group">', $html);
+        self::assertStringContainsString('<details class="kern-details">', $html);
+    }
+
+    public function testAlertTitleDefaultsToParagraph(): void
+    {
+        // KERN-UX 2.9: an alert title without following content is not a heading
+        // (BITV 9.1.3.1a), so it must not render a heading element or role.
+        $html = $this->render('<kern:alert.title>Hinweis</kern:alert.title>');
+
+        self::assertStringContainsString('<p class="kern-title">Hinweis</p>', $html);
+        self::assertStringNotContainsString('role="heading"', $html);
+    }
+
+    public function testAlertTitleStillAllowsAHeadingWhenItStructuresContent(): void
+    {
+        $html = $this->render('<kern:alert.title as="h2" id="t">Hinweis</kern:alert.title>');
+
+        self::assertStringContainsString('<h2 class="kern-title" id="t">Hinweis</h2>', $html);
+    }
+
+    #[DataProvider('inputWidths')]
+    public function testInputRendersWidthModifierOnTheControl(string $width): void
+    {
+        // KERN-UX 2.9 added 5/10/20/30 next to the existing 2 and 4. The modifier
+        // belongs on the control, not on the kern-form-input wrapper.
+        $html = $this->render(sprintf('<kern:text label="L" name="n" width="%s" />', $width));
+
+        self::assertStringContainsString(
+            sprintf('class="kern-form-input__input kern-form-input__input--width-%s"', $width),
+            $html,
+        );
+    }
+
+    /**
+     * @return array<string, array{string}>
+     */
+    public static function inputWidths(): array
+    {
+        return array_combine(
+            $widths = ['2', '4', '5', '10', '20', '30'],
+            array_map(static fn (string $w): array => [$w], $widths),
+        );
+    }
+
+    public function testInputWidthCombinesWithErrorState(): void
+    {
+        $html = $this->render('<kern:text label="L" name="n" error="e" width="5" />');
+
+        self::assertStringContainsString(
+            'kern-form-input__input kern-form-input__input--error kern-form-input__input--width-5',
+            $html,
+        );
+    }
+
+    #[DataProvider('inputTypes')]
+    public function testEveryNamedInputForwardsWidth(string $tag, string $type): void
+    {
+        // The wrappers delegate to Input, so a forgotten pass-through would be
+        // silent otherwise.
+        $html = $this->render(sprintf('<kern:%s label="L" name="n" width="10" />', $tag));
+
+        self::assertStringContainsString('kern-form-input__input--width-10', $html, $tag.' drops width');
+    }
+
+    public function testTextareaSupportsWidthModifier(): void
+    {
+        $html = $this->render('<kern:textarea label="L" name="n" width="20" />');
+
+        self::assertStringContainsString('kern-form-input__input--width-20', $html);
     }
 
     public function testDialogHeaderRendersCloseButtonWithScreenReaderLabel(): void

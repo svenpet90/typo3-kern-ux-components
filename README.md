@@ -1,8 +1,8 @@
-> Note: The package is in progress. It tracks KERN-UX 2.8.
+> Note: The package is in progress. It tracks KERN-UX 2.9.
 
 # KERN-UX components for TYPO3
 
-Fluid components based on the [KERN-UX 2.8](https://www.kern-ux.de/) design system, the
+Fluid components based on the [KERN-UX 2.9](https://www.kern-ux.de/) design system, the
 accessibility-first design system for German public administration.
 
 This is the TYPO3 counterpart to
@@ -59,13 +59,17 @@ so `<kern:table.cell>` resolves to `Components/Table/Cell/Cell.fluid.html`.
 **Content & feedback** — `<kern:alert>` (`alert.header`, `alert.title`, `alert.description`,
 `alert.icon`) · `<kern:badge>` · `<kern:card>` (`card.header`, `card.title`, `card.preline`,
 `card.subline`, `card.content`, `card.text`, `card.footer`, `card.image`) ·
-`<kern:accordion>` (`accordion.group`) · `<kern:details>` · `<kern:dialog>` (`dialog.header`,
+`<kern:accordion>` (`accordion.group`) · `<kern:details>` (`details.group`) · `<kern:dialog>` (`dialog.header`,
 `dialog.body`, `dialog.footer`) · `<kern:dropdown>` · `<kern:loader>` · `<kern:progress>` ·
 `<kern:icon>` · `<kern:button>`
 
 **Data** — `<kern:table>` (`table.head`, `table.body`, `table.footer`, `table.row`,
 `table.header`, `table.cell`) · `<kern:descriptionList>` (`descriptionList.item`) ·
 `<kern:summary>` (`summary.group`) · `<kern:taskList>` (`taskList.item`)
+
+Form controls take an optional `width` argument (`2`, `4`, `5`, `10`, `20`, `30`) that
+constrains the control itself via `kern-form-input__input--width-*`, not the surrounding
+field.
 
 **Forms** — `<kern:text>` · `<kern:email>` · `<kern:tel>` · `<kern:url>` · `<kern:number>` ·
 `<kern:password>` · `<kern:date>` · `<kern:file>` · `<kern:textarea>` · `<kern:select>` ·
@@ -191,6 +195,6 @@ still exits 0 and nothing depends on it.
 These KERN-UX components are marked "in Bearbeitung" upstream or are not published as open
 source, so they are intentionally not part of this extension — same as in the Symfony kit:
 
-- **Tabs**, **Header**, **Notification Banner**, **Search** — under development in KERN-UX 2.8.
+- **Tabs**, **Header**, **Notification Banner**, **Search** — under development in KERN-UX 2.9.
 - **Bildwortmarke** — a sovereign emblem that KERN does not publish under an open-source
   license or as source code.

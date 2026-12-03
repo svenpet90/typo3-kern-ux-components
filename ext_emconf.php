@@ -2,7 +2,7 @@
 
 $EM_CONF[$_EXTKEY] = [
     'title' => 'KERN-UX Components',
-    'description' => 'Fluid components for TYPO3 based on the KERN-UX 2.8 design system.',
+    'description' => 'Fluid components for TYPO3 based on the KERN-UX 2.9 design system.',
     'category' => 'fe',
     'author' => 'Sven Petersen',
     'author_email' => 's.petersen@inixmedia.de',

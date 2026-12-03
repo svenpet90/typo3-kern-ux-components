@@ -8,11 +8,12 @@
 <f:argument name="optional" type="string" optional="{true}" default="" description="Optional suffix appended to the label, e. g. - Optional" />
 <f:argument name="placeholder" type="string" optional="{true}" default="" description="Optional placeholder text" />
 <f:argument name="class" type="string" optional="{true}" default="" description="Additional CSS classes" />
+<f:argument name="width" type="string" optional="{true}" default="" description="Optional max-width modifier for the control: 2, 4, 5, 10, 20 or 30" />
 <f:variable name="fieldId"><f:if condition="{id}"><f:then>{id}</f:then><f:else>{name}</f:else></f:if></f:variable>
 <f:variable name="describedby"><f:if condition="{hint}">{fieldId}-hint</f:if><f:if condition="{hint} && {error}"> </f:if><f:if condition="{error}">{fieldId}-error</f:if></f:variable>
 <div class="kern-form-input<f:if condition="{error}"> kern-form-input--error</f:if><f:if condition="{class}"> {class}</f:if>">
     <label class="kern-label" for="{fieldId}">{label}<f:if condition="{optional}"> <span class="kern-label__optional">{optional}</span></f:if></label>
     <f:if condition="{hint}"><div class="kern-hint" id="{fieldId}-hint">{hint}</div></f:if>
-    <input class="kern-form-input__input<f:if condition="{error}"> kern-form-input__input--error</f:if>" id="{fieldId}"<f:if condition="{name}"> name="{name}"</f:if> type="{type}"<f:if condition="{value} != ''"> value="{value}"</f:if><f:if condition="{placeholder}"> placeholder="{placeholder}"</f:if><f:if condition="{error}"> aria-invalid="true"</f:if><f:if condition="{describedby}"> aria-describedby="{describedby}"</f:if>>
+    <input class="kern-form-input__input<f:if condition="{error}"> kern-form-input__input--error</f:if><f:if condition="{width}"> kern-form-input__input--width-{width}</f:if>" id="{fieldId}"<f:if condition="{name}"> name="{name}"</f:if> type="{type}"<f:if condition="{value} != ''"> value="{value}"</f:if><f:if condition="{placeholder}"> placeholder="{placeholder}"</f:if><f:if condition="{error}"> aria-invalid="true"</f:if><f:if condition="{describedby}"> aria-describedby="{describedby}"</f:if>>
     <f:if condition="{error}"><p class="kern-error" id="{fieldId}-error"><span class="kern-icon kern-icon--danger" aria-hidden="true"></span><span class="kern-body">{error}</span></p></f:if>
 </div>

@@ -12,7 +12,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        php-version: [ '8.2', '8.5' ]
+        php-version: [ '8.2', '8.5', '8.6' ]
         # v13 and v14 differ in how component collections and Fluid namespaces are
         # registered, and in how component template files are resolved — both paths
         # need to stay covered.

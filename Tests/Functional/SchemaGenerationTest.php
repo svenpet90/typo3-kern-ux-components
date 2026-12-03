@@ -52,7 +52,13 @@ final class SchemaGenerationTest extends FunctionalTestCase
 
     private function schemaForOurNamespace(): string
     {
-        $files = glob(Environment::getVarPath().'/transient/*.xsd') ?: [];
+        // TYPO3 14.3.12 moved the output from var/transient/ into the
+        // var/transient/fluid-schema/ subdirectory; both are accepted here
+        // because the extension supports the whole ^14.0 range.
+        $files = array_merge(
+            glob(Environment::getVarPath().'/transient/fluid-schema/*.xsd') ?: [],
+            glob(Environment::getVarPath().'/transient/*.xsd') ?: [],
+        );
         self::assertNotEmpty($files, 'fluid:schema:generate wrote no schema files');
 
         foreach ($files as $file) {
