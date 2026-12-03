@@ -1,5 +1,3 @@
-> Note: The package is in progress. It tracks KERN-UX 2.9.
-
 # KERN-UX components for TYPO3
 
 Fluid components based on the [KERN-UX 2.9](https://www.kern-ux.de/) design system, the
