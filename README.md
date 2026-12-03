@@ -24,10 +24,7 @@ Fluid, Composer will ask you to update it.
 
 ## Installation
 
-The package is not published on Packagist yet, so point Composer at the repository first:
-
 ```sh
-composer config repositories.kern-ux-components vcs https://github.com/svenpet90/typo3-kern-ux-components
 composer require svenpet90/typo3-kern-ux-components
 ```
 

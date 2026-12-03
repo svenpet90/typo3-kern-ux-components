@@ -11,6 +11,16 @@
     "accessibility",
     "BITV"
   ],
+  "homepage": "https://github.com/svenpet90/typo3-kern-ux-components",
+  "authors": [
+    {
+      "name": "Sven Petersen"
+    }
+  ],
+  "support": {
+    "issues": "https://github.com/svenpet90/typo3-kern-ux-components/issues",
+    "source": "https://github.com/svenpet90/typo3-kern-ux-components"
+  },
   "require": {
     "php": "^8.2",
     "typo3/cms-core": "^13.4 || ^14.0",
