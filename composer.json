@@ -1,6 +1,6 @@
 {
   "name": "svenpet90/typo3-kern-ux-components",
-  "description": "Fluid components for TYPO3 based on the KERN-UX 2.9 design system.",
+  "description": "Fluid components for TYPO3 based on the KERN-UX 2.10 design system.",
   "license": "MIT",
   "type": "typo3-cms-extension",
   "keywords": [
@@ -43,7 +43,7 @@
   "extra": {
     "typo3/cms": {
       "extension-key": "kern_ux_components",
-      "version": "2.9.0",
+      "version": "2.10.0",
       "Package": {
         "providesPackages": {}
       }

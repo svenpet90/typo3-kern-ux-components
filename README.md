@@ -1,6 +1,6 @@
 # KERN-UX components for TYPO3
 
-Fluid components based on the [KERN-UX 2.9](https://www.kern-ux.de/) design system, the
+Fluid components based on the [KERN-UX 2.10](https://www.kern-ux.de/) design system, the
 accessibility-first design system for German public administration.
 
 This is the TYPO3 counterpart to
@@ -196,6 +196,7 @@ still exits 0 and nothing depends on it.
 These KERN-UX components are marked "in Bearbeitung" upstream or are not published as open
 source, so they are intentionally not part of this extension — same as in the Symfony kit:
 
-- **Tabs**, **Header**, **Notification Banner**, **Search** — under development in KERN-UX 2.9.
+- **Tabs**, **Notification Banner**, **Search** — under development in KERN-UX 2.10.
+- **Header**, **Navbar**, **Offcanvas**, **Menubar** — published in KERN-UX 2.10, not ported to this extension yet.
 - **Bildwortmarke** — a sovereign emblem that KERN does not publish under an open-source
   license or as source code.

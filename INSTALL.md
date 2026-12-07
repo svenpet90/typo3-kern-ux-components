@@ -1,7 +1,7 @@
 # Getting started
 
 This extension provides Fluid components based on the **design** of
-[KERN-UX 2.9](https://www.kern-ux.de/) components. It ships markup only — the KERN-UX
+[KERN-UX 2.10](https://www.kern-ux.de/) components. It ships markup only — the KERN-UX
 stylesheet has to be loaded separately.
 
 ## 1. Install the extension
