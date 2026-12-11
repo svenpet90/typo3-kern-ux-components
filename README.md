@@ -77,6 +77,8 @@ field.
 `<kern:checkbox>` · `<kern:radio>` · `<kern:fieldset>` · `<kern:inputGroup>`
 (`inputGroup.text`) · `<kern:input>`
 
+**Header & navigation** — `<kern:header>` (the page header frame — KERN defines the layout inside it as a recipe of utility classes, not as fixed slots) · `<kern:navbar>` (`navbar.item`)
+
 **Government header** — `<kern:kopfzeile>` (rendered via the KERN `kern-kopfzeile` web
 component; include its script once per page)
 
@@ -197,6 +199,6 @@ These KERN-UX components are marked "in Bearbeitung" upstream or are not publish
 source, so they are intentionally not part of this extension — same as in the Symfony kit:
 
 - **Tabs**, **Notification Banner**, **Search** — under development in KERN-UX 2.10.
-- **Header**, **Navbar**, **Offcanvas**, **Menubar** — published in KERN-UX 2.10, not ported to this extension yet.
+- **Offcanvas**, **Menubar** — published in KERN-UX 2.10, not ported to this extension yet.
 - **Bildwortmarke** — a sovereign emblem that KERN does not publish under an open-source
   license or as source code.
