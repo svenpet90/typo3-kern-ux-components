@@ -1,0 +1,6 @@
+<f:argument name="borderBottom" type="boolean" optional="{true}" default="{false}" description="Draw the divider below the header. Leave it off e. g. for a kopfzeile directly above" />
+<f:argument name="class" type="string" optional="{true}" default="" description="Additional CSS classes" />
+<f:comment>Arrange the content with KERN utility classes; KERN defines no kern-header__* slots.</f:comment>
+<header class="kern-header<f:if condition="{borderBottom}"> kern-header--border-bottom</f:if><f:if condition="{class}"> {class}</f:if>">
+    <f:slot />
+</header>

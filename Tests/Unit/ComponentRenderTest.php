@@ -103,6 +103,64 @@ final class ComponentRenderTest extends TestCase
         self::assertStringContainsString('<span class="kern-label">Klick</span>', $html);
     }
 
+    // --- Header & navigation ----------------------------------------------
+
+    public function testNavbarWrapsTheListInALabelledNavigation(): void
+    {
+        // KERN puts the list inside a <nav> whose label tells navigations apart.
+        $html = $this->render('<kern:navbar label="Hauptnavigation"><kern:navbar.item href="/a">A</kern:navbar.item></kern:navbar>');
+
+        self::assertMatchesRegularExpression('#<nav aria-label="Hauptnavigation">\\s*<ul class="kern-navbar">#', $html);
+    }
+
+    public function testNavbarRendersVerticalModifiers(): void
+    {
+        $html = $this->render('<kern:navbar label="Seite" vertical="{true}" verticalIconSpace="{true}"><kern:navbar.item href="/a">A</kern:navbar.item></kern:navbar>');
+
+        self::assertStringContainsString('class="kern-navbar kern-navbar--vertical kern-navbar--vertical-icon-space"', $html);
+    }
+
+    public function testCurrentNavbarItemIsMarkedVisuallyAndForAssistiveTechnology(): void
+    {
+        // Both at once, so the current page is never marked for sighted users only.
+        $html = $this->render('<kern:navbar.item href="/a" current="{true}">A</kern:navbar.item>');
+
+        self::assertStringContainsString('kern-navbar__link--current', $html);
+        self::assertStringContainsString('aria-current="page"', $html);
+    }
+
+    public function testNavbarItemIsNotCurrentByDefault(): void
+    {
+        $html = $this->render('<kern:navbar.item href="/a">A</kern:navbar.item>');
+
+        self::assertStringNotContainsString('kern-navbar__link--current', $html);
+        self::assertStringNotContainsString('aria-current', $html);
+    }
+
+    public function testNavbarItemRendersIconBeforeTheLabel(): void
+    {
+        $html = $this->render('<kern:navbar.item href="/a" icon="calendar-today">Termin</kern:navbar.item>');
+
+        self::assertStringContainsString(
+            '<span class="kern-icon kern-icon--calendar-today" aria-hidden="true"></span><span class="kern-label">Termin</span>',
+            $html,
+        );
+    }
+
+    public function testHeaderDrawsTheDividerWhenAsked(): void
+    {
+        $html = $this->render('<kern:header borderBottom="{true}">X</kern:header>');
+
+        self::assertStringContainsString('<header class="kern-header kern-header--border-bottom">', $html);
+    }
+
+    public function testHeaderHasNoDividerByDefault(): void
+    {
+        $html = $this->render('<kern:header>X</kern:header>');
+
+        self::assertStringNotContainsString('kern-header--border-bottom', $html);
+    }
+
     // --- Typography -------------------------------------------------------
 
     public function testLabelCombinesSizeAndSubtle(): void

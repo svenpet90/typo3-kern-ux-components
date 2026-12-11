@@ -1,0 +1,10 @@
+<f:argument name="label" type="string" description="The accessible name of the navigation, e. g. Hauptnavigation. KERN asks for a distinct label on every navigation of a page" />
+<f:argument name="vertical" type="boolean" optional="{true}" default="{false}" description="Stack the entries vertically, e. g. in a sidebar" />
+<f:argument name="verticalIconSpace" type="boolean" optional="{true}" default="{false}" description="In a vertical navbar where only some entries have an icon, indent the others so all labels line up" />
+<f:argument name="class" type="string" optional="{true}" default="" description="Additional CSS classes" />
+<f:variable name="classes">kern-navbar<f:if condition="{vertical}"> kern-navbar--vertical</f:if><f:if condition="{verticalIconSpace}"> kern-navbar--vertical-icon-space</f:if><f:if condition="{class}"> {class}</f:if></f:variable>
+<nav aria-label="{label}">
+    <ul class="{classes}">
+        <f:slot />
+    </ul>
+</nav>

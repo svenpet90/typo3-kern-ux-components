@@ -1,0 +1,7 @@
+<f:argument name="href" type="string" description="The link target" />
+<f:argument name="current" type="boolean" optional="{true}" default="{false}" description="Mark the entry as the current page; also sets aria-current=&quot;page&quot;" />
+<f:argument name="icon" type="string" optional="{true}" default="" description="Optional KERN icon name rendered before the label" />
+<f:argument name="class" type="string" optional="{true}" default="" description="Additional CSS classes" />
+<li class="kern-navbar__item">
+    <a class="kern-navbar__link<f:if condition="{current}"> kern-navbar__link--current</f:if><f:if condition="{class}"> {class}</f:if>" href="{href}"<f:if condition="{current}"> aria-current="page"</f:if>><f:if condition="{icon}"><span class="kern-icon kern-icon--{icon}" aria-hidden="true"></span></f:if><span class="kern-label"><f:slot /></span></a>
+</li>
