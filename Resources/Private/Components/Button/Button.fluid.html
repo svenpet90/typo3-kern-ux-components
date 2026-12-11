@@ -3,7 +3,17 @@
 <f:argument name="as" type="string" optional="{true}" default="button" description="The HTML tag to render, e. g. button or a" />
 <f:argument name="href" type="string" optional="{true}" default="" description="Link target, only evaluated when as=&quot;a&quot;" />
 <f:argument name="disabled" type="boolean" optional="{true}" default="{false}" description="Whether the button is disabled" />
+<f:argument name="icon" type="string" optional="{true}" default="" description="Optional KERN icon name rendered before the label" />
+<f:argument name="srOnly" type="boolean" optional="{true}" default="{false}" description="Render the label for screen readers only, making it an icon-only button. Needs icon" />
+<f:argument name="srOnlyMobile" type="boolean" optional="{true}" default="{false}" description="Render the label for screen readers only below the sm breakpoint. Needs icon" />
 <f:variable name="classes">kern-btn kern-btn--{variant}<f:if condition="{size}"> kern-btn--{size}</f:if><f:if condition="{as} == 'a' && {disabled}"> disabled</f:if></f:variable>
+<f:comment>
+    KERN-UX 2.10.1 narrowed its icon-only rule to
+    `:has(.kern-sr-only):not(:has(.kern-label:not(.kern-sr-only)))`, so the
+    screen-reader class has to sit on the label itself. A `.kern-sr-only`
+    nested inside a visible label no longer makes an icon-only button.
+</f:comment>
+<f:variable name="labelClasses">kern-label<f:if condition="{srOnly}"> kern-sr-only</f:if><f:if condition="{srOnlyMobile}"> kern-sr-only-mobile</f:if></f:variable>
 <{as} class="{classes}"<f:if condition="{as} == 'a'"> role="button" href="{href}"</f:if><f:if condition="{disabled} && {as} == 'a'"> aria-disabled="true"</f:if><f:if condition="{disabled} && {as} != 'a'"> disabled="disabled"</f:if>>
-    <span class="kern-label"><f:slot /></span>
+    <f:if condition="{icon}"><span class="kern-icon kern-icon--{icon}" aria-hidden="true"></span></f:if><span class="{labelClasses}"><f:slot /></span>
 </{as}>

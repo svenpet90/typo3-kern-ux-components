@@ -68,6 +68,41 @@ final class ComponentRenderTest extends TestCase
         self::assertStringNotContainsString('aria-disabled', $html);
     }
 
+    public function testButtonRendersIconAsSiblingOfTheLabel(): void
+    {
+        // KERN expects icon and label side by side, not the icon inside the label.
+        $html = $this->render('<kern:button variant="secondary" icon="edit">Bearbeiten</kern:button>');
+
+        self::assertStringContainsString(
+            '<span class="kern-icon kern-icon--edit" aria-hidden="true"></span><span class="kern-label">Bearbeiten</span>',
+            $html,
+        );
+    }
+
+    public function testIconOnlyButtonPutsScreenReaderClassOnTheLabel(): void
+    {
+        // KERN-UX 2.10.1 only treats a button as icon-only when no .kern-label
+        // outside .kern-sr-only remains, so the class must sit on the label itself.
+        $html = $this->render('<kern:button size="x-small" icon="content-copy" srOnly="{true}">Kopieren</kern:button>');
+
+        self::assertStringContainsString('<span class="kern-label kern-sr-only">Kopieren</span>', $html);
+    }
+
+    public function testIconOnlyOnMobileUsesTheMobileScreenReaderClass(): void
+    {
+        $html = $this->render('<kern:button icon="content-copy" srOnlyMobile="{true}">Kopieren</kern:button>');
+
+        self::assertStringContainsString('<span class="kern-label kern-sr-only-mobile">Kopieren</span>', $html);
+    }
+
+    public function testButtonWithoutIconKeepsItsPreviousMarkup(): void
+    {
+        $html = $this->render('<kern:button>Klick</kern:button>');
+
+        self::assertStringNotContainsString('kern-icon', $html);
+        self::assertStringContainsString('<span class="kern-label">Klick</span>', $html);
+    }
+
     // --- Typography -------------------------------------------------------
 
     public function testLabelCombinesSizeAndSubtle(): void
